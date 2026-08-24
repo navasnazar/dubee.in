@@ -1,7 +1,34 @@
 import { motion } from "framer-motion"
-import { ArrowRight } from "lucide-react"
+import { ArrowRight, CheckCircle2, Loader2 } from "lucide-react"
+import { useState } from "react"
+
+const ADMIN_EMAIL = "navasnazar@gmail.com"
 
 export default function Newsletter() {
+  const [email, setEmail] = useState("")
+  const [status, setStatus] = useState("idle") // idle | submitting | success | error
+
+  const handleSubmit = async (e) => {
+    e.preventDefault()
+    if (!email) return
+
+    setStatus("submitting")
+    try {
+      const res = await fetch(`https://formsubmit.co/ajax/${ADMIN_EMAIL}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          _subject: "New Newsletter Signup — Dubee Clothing",
+          Email: email,
+        }),
+      })
+      if (!res.ok) throw new Error("Request failed")
+      setStatus("success")
+    } catch {
+      setStatus("error")
+    }
+  }
+
   return (
     <section className="mx-auto max-w-6xl px-4 pb-24">
       <motion.div
@@ -23,24 +50,46 @@ export default function Newsletter() {
             Sign up for early access to new drops, styling edits, and members-only offers.
           </p>
 
-          <form
-            onSubmit={(e) => e.preventDefault()}
-            className="mx-auto mt-8 flex max-w-md flex-col gap-3 sm:flex-row"
-          >
-            <input
-              type="email"
-              required
-              placeholder="Enter your email"
-              className="w-full rounded-full bg-cream/10 px-5 py-3.5 text-sm text-cream placeholder:text-cream/50 outline-none ring-1 ring-cream/20 focus:ring-gold"
-            />
-            <button
-              type="submit"
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-cream px-6 py-3.5 text-sm text-ink transition-transform hover:-translate-y-0.5"
+          {status === "success" ? (
+            <div className="mx-auto mt-8 flex max-w-md flex-col items-center gap-2 text-cream">
+              <CheckCircle2 size={28} className="text-gold-light" />
+              <p className="text-sm">You're on the list! Watch your inbox for your 15% code.</p>
+            </div>
+          ) : (
+            <form
+              onSubmit={handleSubmit}
+              className="mx-auto mt-8 flex max-w-md flex-col gap-3 sm:flex-row"
             >
-              Subscribe
-              <ArrowRight size={15} />
-            </button>
-          </form>
+              <input
+                type="email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="Enter your email"
+                className="w-full rounded-full bg-cream/10 px-5 py-3.5 text-sm text-cream placeholder:text-cream/50 outline-none ring-1 ring-cream/20 focus:ring-gold"
+              />
+              <button
+                type="submit"
+                disabled={status === "submitting"}
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-cream px-6 py-3.5 text-sm text-ink transition-transform hover:-translate-y-0.5 disabled:opacity-60"
+              >
+                {status === "submitting" ? (
+                  <Loader2 size={15} className="animate-spin" />
+                ) : (
+                  <>
+                    Subscribe
+                    <ArrowRight size={15} />
+                  </>
+                )}
+              </button>
+            </form>
+          )}
+
+          {status === "error" && (
+            <p className="mt-3 text-xs text-rose">
+              Something went wrong — please try again in a moment.
+            </p>
+          )}
         </div>
       </motion.div>
     </section>

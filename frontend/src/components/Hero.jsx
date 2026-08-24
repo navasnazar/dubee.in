@@ -2,6 +2,7 @@ import { motion } from "framer-motion"
 import { ArrowDownRight, Sparkles } from "lucide-react"
 import heroImage from "../assets/instagram/02-butterfly-tee-profile.jpg"
 import badgeImage from "../assets/instagram/08-lilac-floral-maxi-dress.jpg"
+import logo from "../assets/dubee-logo-full.png"
 
 const heading = "Wear the".split(" ")
 const heading2 = "moment.".split(" ")
@@ -16,6 +17,15 @@ export default function Hero() {
 
       <div className="relative mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-12 lg:grid-cols-2">
         <div>
+          <motion.img
+            src={logo}
+            alt="Dubee Clothing"
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0, duration: 0.6 }}
+            className="mb-6 h-20 w-auto object-contain sm:h-24"
+          />
+
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}

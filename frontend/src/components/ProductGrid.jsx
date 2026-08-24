@@ -4,12 +4,20 @@ import { products } from "../data/products"
 import ProductCard from "./ProductCard"
 
 const filters = ["All", "Ethnic Edit", "Western Wear", "Party Edit", "Casual Luxe"]
+const PAGE_SIZE = 8
 
 export default function ProductGrid() {
   const [active, setActive] = useState("All")
+  const [expanded, setExpanded] = useState(false)
 
-  const visible =
+  const filtered =
     active === "All" ? products : products.filter((p) => p.category === active)
+  const visible = expanded ? filtered : filtered.slice(0, PAGE_SIZE)
+
+  const handleFilter = (f) => {
+    setActive(f)
+    setExpanded(false)
+  }
 
   return (
     <section id="arrivals" className="mx-auto max-w-6xl px-4 py-24">
@@ -25,7 +33,7 @@ export default function ProductGrid() {
           {filters.map((f) => (
             <button
               key={f}
-              onClick={() => setActive(f)}
+              onClick={() => handleFilter(f)}
               className={`relative rounded-full px-4 py-2 text-xs tracking-wide transition-colors ${
                 active === f ? "text-cream" : "text-ink-soft hover:text-ink"
               }`}
@@ -49,11 +57,16 @@ export default function ProductGrid() {
         ))}
       </div>
 
-      <div className="mt-14 flex justify-center">
-        <button className="rounded-full border border-ink/15 px-8 py-3.5 text-sm tracking-wide text-ink transition-colors hover:bg-ink hover:text-cream">
-          View Full Collection
-        </button>
-      </div>
+      {filtered.length > PAGE_SIZE && (
+        <div className="mt-14 flex justify-center">
+          <button
+            onClick={() => setExpanded((e) => !e)}
+            className="rounded-full border border-ink/15 px-8 py-3.5 text-sm tracking-wide text-ink transition-colors hover:bg-ink hover:text-cream"
+          >
+            {expanded ? "Show Less" : "View Full Collection"}
+          </button>
+        </div>
+      )}
     </section>
   )
 }

@@ -1,6 +1,7 @@
 import { motion } from "framer-motion"
 import { Heart, ShoppingBag } from "lucide-react"
 import { useState } from "react"
+import QuickAddModal from "./QuickAddModal"
 
 const tagStyles = {
   New: "bg-ink text-cream",
@@ -10,6 +11,7 @@ const tagStyles = {
 
 export default function ProductCard({ product, index }) {
   const [wishlisted, setWishlisted] = useState(false)
+  const [showQuickAdd, setShowQuickAdd] = useState(false)
 
   return (
     <motion.article
@@ -47,7 +49,10 @@ export default function ProductCard({ product, index }) {
         </button>
 
         <div className="absolute inset-x-3 bottom-3 translate-y-16 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
-          <button className="flex w-full items-center justify-center gap-2 rounded-full bg-ink py-3 text-xs tracking-wide text-cream shadow-lg">
+          <button
+            onClick={() => setShowQuickAdd(true)}
+            className="flex w-full items-center justify-center gap-2 rounded-full bg-ink py-3 text-xs tracking-wide text-cream shadow-lg"
+          >
             <ShoppingBag size={14} />
             Quick Add
           </button>
@@ -68,6 +73,10 @@ export default function ProductCard({ product, index }) {
           </div>
         </div>
       </div>
+
+      {showQuickAdd && (
+        <QuickAddModal product={product} onClose={() => setShowQuickAdd(false)} />
+      )}
     </motion.article>
   )
 }

@@ -31,7 +31,7 @@ export default function Footer() {
       <div className="mx-auto max-w-6xl">
         <div className="grid grid-cols-2 gap-10 sm:grid-cols-4">
           <div className="col-span-2 sm:col-span-1">
-            <img src={logo} alt="Dubee Clothing" className="h-14 w-auto object-contain" />
+            <img src={logo} alt="Dubee Clothing" className="h-24 w-auto object-contain" />
             <p className="mt-3 max-w-xs text-sm text-ink-soft">
               Contemporary dresses for the woman who dresses for herself. Designed with intention, worn with confidence.
             </p>
