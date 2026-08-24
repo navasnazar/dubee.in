@@ -48,7 +48,7 @@ export default function ProductCard({ product, index }) {
           />
         </button>
 
-        <div className="absolute inset-x-3 bottom-3 translate-y-16 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+        <div className="absolute inset-x-3 bottom-3 opacity-100 transition-all duration-300 sm:translate-y-16 sm:opacity-0 sm:group-hover:translate-y-0 sm:group-hover:opacity-100">
           <button
             onClick={() => setShowQuickAdd(true)}
             className="flex w-full items-center justify-center gap-2 rounded-full bg-ink py-3 text-xs tracking-wide text-cream shadow-lg"
